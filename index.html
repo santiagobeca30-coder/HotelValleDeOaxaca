@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Valle de Oaxaca | Administración</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">VO</div>
+      <div>
+        <h1>Hotel Valle</h1>
+        <p>de Oaxaca</p>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" data-section="dashboard">Panel</button>
+      <button class="nav-btn" data-section="rooms">Habitaciones</button>
+      <button class="nav-btn" data-section="reservations">Reservas</button>
+      <button class="nav-btn" data-section="reports">Ingresos</button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <section id="dashboard" class="section active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Sistema administrativo</p>
+          <h2>Hotel Valle de Oaxaca</h2>
+          <p class="hero-text">Díaz Ordaz #208 · Oaxaca de Juárez</p>
+        </div>
+        <div class="hero-badge">Recepción</div>
+      </div>
+
+      <div class="cards">
+        <div class="card free-card"><span id="freeCount">0</span><p>Libres</p></div>
+        <div class="card reserved-card"><span id="reservedCount">0</span><p>Reservadas</p></div>
+        <div class="card occupied-card"><span id="occupiedCount">0</span><p>Ocupadas</p></div>
+        <div class="card cleaning-card"><span id="cleaningCount">0</span><p>Limpieza</p></div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h3>Mapa rápido de habitaciones</h3>
+          <p>Haz clic en una habitación para ver su ficha completa.</p>
+        </div>
+      </div>
+
+      <div id="floorMap" class="floor-map"></div>
+    </section>
+
+    <section id="rooms" class="section">
+      <h2>Habitaciones</h2>
+
+      <form id="roomForm" class="form">
+        <input type="number" id="roomNumber" placeholder="Número de habitación" required />
+        <input type="text" id="roomType" placeholder="Tipo: sencilla, doble, familiar..." required />
+        <input type="number" id="roomPrice" placeholder="Precio por noche" required />
+        <input type="number" id="roomCapacity" placeholder="Número de personas" required />
+        <input type="text" id="roomBeds" placeholder="Camas: 2 matrimoniales, 1 king..." />
+        <textarea id="roomDescription" placeholder="Descripción de la habitación"></textarea>
+
+        <div class="services-box">
+          <label><input type="checkbox" value="Aire acondicionado"> Aire acondicionado</label>
+          <label><input type="checkbox" value="TV"> TV</label>
+          <label><input type="checkbox" value="WiFi"> WiFi</label>
+          <label><input type="checkbox" value="Baño privado"> Baño privado</label>
+          <label><input type="checkbox" value="Agua caliente"> Agua caliente</label>
+          <label><input type="checkbox" value="Ventilador"> Ventilador</label>
+          <label><input type="checkbox" value="Balcón"> Balcón</label>
+          <label><input type="checkbox" value="Vista a la calle"> Vista a la calle</label>
+        </div>
+
+        <button type="submit">Agregar habitación</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Habitación</th>
+            <th>Tipo</th>
+            <th>Precio</th>
+            <th>Personas</th>
+            <th>Servicios</th>
+            <th>Estado / Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="roomsTable"></tbody>
+      </table>
+    </section>
+
+    <section id="reservations" class="section">
+      <h2>Reservas y calendario</h2>
+
+      <form id="reservationForm" class="form">
+        <input type="text" id="guestName" placeholder="Nombre del huésped" required />
+        <input type="number" id="reservationRoom" placeholder="Habitación" required />
+        <input type="date" id="checkIn" required />
+        <input type="date" id="checkOut" required />
+        <input type="number" id="totalAmount" placeholder="Total de la estancia" required />
+        <select id="paymentStatus" required>
+          <option value="paid">Pagada</option>
+          <option value="advance">Con anticipo</option>
+          <option value="pending">Pendiente de pago</option>
+        </select>
+        <input type="number" id="advance" placeholder="Anticipo" value="0" />
+        <select id="paymentMethod" required>
+          <option value="Efectivo">Efectivo</option>
+          <option value="Tarjeta">Tarjeta</option>
+          <option value="Transferencia">Transferencia</option>
+        </select>
+        <button type="submit">Crear reserva</button>
+      </form>
+
+      <div class="calendar-toolbar">
+        <button type="button" onclick="moveCalendar(-7)">← Semana anterior</button>
+        <div>
+          <p class="eyebrow dark">Calendario tipo Booking</p>
+          <h3 id="calendarTitle">Reservas</h3>
+        </div>
+        <button type="button" onclick="moveCalendar(7)">Semana siguiente →</button>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot available-dot"></i> Libre</span>
+        <span><i class="dot reserved-dot"></i> Reservada</span>
+        <span><i class="dot occupied-dot"></i> Check-in / ocupada</span>
+        <span><i class="dot cleaning-dot"></i> Limpieza</span>
+      </div>
+
+      <div class="booking-calendar-wrapper">
+        <div id="bookingCalendar" class="booking-calendar"></div>
+      </div>
+
+      <h3>Reservas registradas</h3>
+      <table>
+        <thead><tr><th>Huésped</th><th>Habitación</th><th>Entrada / Salida</th><th>Total</th><th>Pago</th><th>Método</th><th>Estado</th></tr></thead>
+        <tbody id="reservationsTable"></tbody>
+      </table>
+    </section>
+
+    <section id="reports" class="section">
+      <h2>Ingresos y proyecciones</h2>
+      <div class="form compact-form">
+        <input type="date" id="reportStart" />
+        <input type="date" id="reportEnd" />
+        <button type="button" onclick="renderReports()">Calcular periodo</button>
+        <button type="button" onclick="exportReportExcel()">Exportar Excel</button>
+      </div>
+      <div class="cards report-cards">
+        <div class="card"><span id="reportIncome">$0</span><p>Ingresos cobrados</p></div>
+        <div class="card"><span id="reportProjected">$0</span><p>Ingresos proyectados</p></div>
+        <div class="card"><span id="reportAvgNight">$0</span><p>Promedio por noche</p></div>
+        <div class="card"><span id="reportOccupancy">0%</span><p>Ocupación estimada</p></div>
+      </div>
+      <div class="cards report-cards">
+        <div class="card"><span id="reportCash">$0</span><p>Efectivo</p></div>
+        <div class="card"><span id="reportCard">$0</span><p>Tarjeta</p></div>
+        <div class="card"><span id="reportTransfer">$0</span><p>Transferencia</p></div>
+        <div class="card"><span id="reportPending">$0</span><p>Pendiente por cobrar</p></div>
+      </div>
+      <h3>Detalle del periodo</h3>
+      <table id="reportTable"><thead><tr><th>Huésped</th><th>Habitación</th><th>Fechas</th><th>Noches</th><th>Total</th><th>Cobrado</th><th>Pendiente</th><th>Método</th><th>Estado de pago</th></tr></thead><tbody id="reportTableBody"></tbody></table>
+    </section>
+  </main>
+
+  <div id="roomModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeRoomModal()">×</button>
+      <div id="roomModalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
